@@ -1,0 +1,45 @@
+{
+  "name": "redLeap",
+  "width": 8,
+  "length": 370,
+  "speed": 10,
+  "start": 20,
+  "holes": [
+    { "x": 0, "z": 9.6, "width": 8, "depth": 10.5 },
+    { "x": -2.5, "z": 45, "width": 3, "depth": 4 },
+    { "x": 2.5, "z": 64, "width": 3, "depth": 4 },
+    { "x": -2.5, "z": 83, "width": 3, "depth": 4 },
+    { "x": 0, "z": 125, "width": 3, "depth": 6 },
+    { "x": -2.5, "z": 155, "width": 3, "depth": 6 },
+    { "x": 0, "z": 241.6, "width": 8, "depth": 10.5 },
+    { "x": 2, "z": 258, "width": 4, "depth": 8 },
+    { "x": -2.5, "z": 285, "width": 3, "depth": 12 },
+    { "x": 2.5, "z": 285, "width": 3, "depth": 12 }
+  ],
+  "gates": [
+    { "z": 30, "x": -2, "width": 4, "type": "add", "value": 30 },
+    { "z": 30, "x": 2, "width": 4, "type": "mul", "value": 2 },
+    { "z": 105, "x": -2, "width": 4, "type": "mul", "value": 2 },
+    { "z": 105, "x": 2, "width": 4, "type": "add", "value": 25 },
+    { "z": 215, "x": -2, "width": 4, "type": "add", "value": 20 },
+    { "z": 215, "x": 2, "width": 4, "type": "pct", "value": 40 },
+    { "z": 315, "x": -2, "width": 4, "type": "add", "value": 10 },
+    { "z": 315, "x": 2, "width": 4, "type": "pct", "value": 30 }
+  ],
+  "spikes": [],
+  "spikeFields": [
+    { "x": 2, "z": 140, "width": 4, "depth": 1.5 }
+  ],
+  "saws": [
+    { "x": 0, "z": 172, "axis": "x", "length": 6, "speed": 7 }
+  ],
+  "jumps": [
+    { "x": 0, "z": 8, "width": 8 },
+    { "x": 0, "z": 240, "width": 8 }
+  ],
+  "enemies": [
+    { "x": 0, "z": 190, "count": 15 },
+    { "x": 0, "z": 345, "count": 28 }
+  ],
+  "cannon": { "boxes": 6, "distance": 28, "height": 8, "rx": 2, "ry": 1.2, "speed": 0.15, "path": "row", "spacing": 2.4, "sway": 1.5, "swaySpeed": 0.08 }
+}

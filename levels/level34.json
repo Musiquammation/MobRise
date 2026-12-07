@@ -1,0 +1,50 @@
+{
+  "name": "factory",
+  "width": 8,
+  "length": 420,
+  "speed": 10,
+  "start": 35,
+  "holes": [
+    { "x": 1.25, "z": 52, "width": 5.5, "depth": 10 },
+    { "x": -1.25, "z": 80, "width": 5.5, "depth": 10 },
+    { "x": -1.25, "z": 268, "width": 5.5, "depth": 14 }
+  ],
+  "gates": [
+    { "z": 12, "x": -2, "width": 4, "type": "add", "value": 15 },
+    { "z": 12, "x": 2, "width": 4, "type": "mul", "value": 2 },
+    { "z": 110, "x": -2, "width": 4, "type": "mul", "value": 2 },
+    { "z": 110, "x": 2, "width": 4, "type": "add", "value": 30 },
+    { "z": 235, "x": -2, "width": 4, "type": "add", "value": 25 },
+    { "z": 235, "x": 2, "width": 4, "type": "pct", "value": 40 },
+    { "z": 365, "x": -2, "width": 4, "type": "add", "value": 30 },
+    { "z": 365, "x": 2, "width": 4, "type": "pct", "value": 30 }
+  ],
+  "spikes": [],
+  "pistons": [
+    { "z": 44, "depth": 24, "side": 1, "reach": 5.5 },
+    { "z": 72, "depth": 24, "side": -1, "reach": 5.5 },
+    { "z": 260, "depth": 28, "side": -1, "reach": 5.5 }
+  ],
+  "saws": [
+    { "x": 0, "z": 135, "axis": "x", "length": 6, "speed": 7 },
+    { "x": -2, "z": 160, "axis": "z", "length": 12, "speed": 6 },
+    { "x": 2, "z": 160, "axis": "z", "length": 12, "speed": 6, "offset": 0.5 },
+    { "x": 0, "z": 290, "axis": "x", "length": 6, "speed": 6, "offset": 0.3 }
+  ],
+  "logs": [
+    { "x": 0, "z": 205, "angles": [0], "speed": 50, "length": 2.4 }
+  ],
+  "walls": [
+    { "x": 2.75, "z": 276, "width": 2.5, "hp": 12 },
+    { "x": -2, "z": 315, "width": 4, "hp": 20 },
+    { "x": 2, "z": 315, "width": 4, "hp": 10 }
+  ],
+  "enemies": [
+    { "x": 0, "z": 185, "count": 30 },
+    { "x": 0, "z": 340, "count": 35 }
+  ],
+  "bosses": [
+    { "x": 0, "z": 395, "hp": 58 }
+  ],
+  "cannon": { "boxes": 6, "distance": 28, "height": 8, "rx": 2, "ry": 1.2, "speed": 0.15, "path": "row", "spacing": 2.4, "sway": 2, "swaySpeed": 0.1 }
+}

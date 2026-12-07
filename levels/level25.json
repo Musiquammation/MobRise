@@ -1,0 +1,41 @@
+{
+  "name": "buttonIntro",
+  "width": 8,
+  "length": 300,
+  "speed": 10,
+  "start": 15,
+  "holes": [
+    { "x": -1.5, "z": 94, "width": 1.2, "depth": 10 }
+  ],
+  "gates": [
+    { "z": 12, "x": -2, "width": 4, "type": "add", "value": 10 },
+    { "z": 12, "x": 2, "width": 4, "type": "mul", "value": 2 },
+    { "z": 75, "x": -2, "width": 4, "type": "add", "value": 15 },
+    { "z": 75, "x": 2, "width": 4, "type": "pct", "value": 50 },
+    { "z": 160, "x": -2, "width": 4, "type": "add", "value": 10 },
+    { "z": 160, "x": 2, "width": 4, "type": "mul", "value": 2 },
+    { "z": 248, "x": -2, "width": 4, "type": "add", "value": 38 },
+    { "z": 248, "x": 2, "width": 4, "type": "pct", "value": 30 }
+  ],
+  "spikes": [],
+  "spikeFields": [
+    { "x": 0, "z": 52, "width": 8, "depth": 2, "group": "a" },
+    { "x": 0, "z": 113, "width": 8, "depth": 2, "group": "g1" },
+    { "x": 0, "z": 148, "width": 8, "depth": 1.5, "group": "trap" },
+    { "x": 0, "z": 228, "width": 8, "depth": 1.5, "group": "g2" }
+  ],
+  "buttons": [
+    { "x": 0, "z": 40, "groups": ["a"], "radius": 1 },
+    { "x": -3.0, "z": 100, "groups": ["g1"] },
+    { "x": 1.8, "z": 140, "groups": ["trap"], "trap": true },
+    { "x": 3.3, "z": 215, "groups": ["g2"], "radius": 0.55 }
+  ],
+  "logs": [
+    { "x": 2.2, "z": 216.5, "angles": [0, 180], "speed": 110, "length": 2 }
+  ],
+  "enemies": [
+    { "x": 0, "z": 185, "count": 20 },
+    { "x": 0, "z": 272, "count": 25 }
+  ],
+  "cannon": { "boxes": 6, "distance": 28, "height": 8, "rx": 2, "ry": 1.2, "speed": 0.15, "path": "ellipse" }
+}

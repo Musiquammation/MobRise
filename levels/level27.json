@@ -1,0 +1,35 @@
+{
+  "name": "pistonIntro",
+  "width": 8,
+  "length": 320,
+  "speed": 10,
+  "start": 20,
+  "holes": [
+    { "x": -1.25, "z": 46, "width": 5.5, "depth": 12 },
+    { "x": 1.25, "z": 110, "width": 5.5, "depth": 12 },
+    { "x": -2.5, "z": 210, "width": 3, "depth": 12 },
+    { "x": 2.5, "z": 210, "width": 3, "depth": 12 }
+  ],
+  "gates": [
+    { "z": 12, "x": -2, "width": 4, "type": "add", "value": 10 },
+    { "z": 12, "x": 2, "width": 4, "type": "mul", "value": 2 },
+    { "z": 80, "x": -2, "width": 4, "type": "add", "value": 15 },
+    { "z": 80, "x": 2, "width": 4, "type": "pct", "value": 50 },
+    { "z": 175, "x": -2, "width": 4, "type": "add", "value": 20 },
+    { "z": 175, "x": 2, "width": 4, "type": "pct", "value": 30 },
+    { "z": 250, "x": -2, "width": 4, "type": "add", "value": 28 },
+    { "z": 250, "x": 2, "width": 4, "type": "pct", "value": 30 }
+  ],
+  "spikes": [],
+  "pistons": [
+    { "z": 38, "depth": 26, "side": -1, "reach": 5.5 },
+    { "z": 102, "depth": 26, "side": 1, "reach": 5.5 },
+    { "z": 202, "depth": 26, "side": -1, "reach": 3 },
+    { "z": 202, "depth": 26, "side": 1, "reach": 3 }
+  ],
+  "enemies": [
+    { "x": 0, "z": 150, "count": 20 },
+    { "x": 0, "z": 285, "count": 30 }
+  ],
+  "cannon": { "boxes": 6, "distance": 28, "height": 8, "rx": 2, "ry": 1.2, "speed": 0.15, "path": "ellipse" }
+}
