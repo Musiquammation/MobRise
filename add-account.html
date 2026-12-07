@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#8fd0f7">
-<title>MobRise – Devenir testeur</title>
+<title>MobRise – Become a tester</title>
 <link rel="icon" type="image/png" href="icon.png">
 <style>
 	:root { --bg: #8fd0f7; --card: #fff; --text: #1d2a33; --muted: #5b6b76; --accent: #ff8a1f; --ok: #2e9d5b; --err: #d23c3c; }
@@ -46,21 +46,10 @@
 	<small id="legal"></small>
 </main>
 <script>
-	// Web app Google Apps Script liée à la feuille « MobRise - Testeurs ».
+	// Google Apps Script web app bound to the "MobRise - Testeurs" sheet.
 	const ENDPOINT = "https://script.google.com/macros/s/AKfycbyaOTxh4IZjg0HUd2VnqPpPyGGCFtGasaRfTzzUV6D04F-Kz4b0j_ITLp-1i06ydSCgoQ/exec";
 
 	const T = {
-		fr: {
-			intro: "Le jeu arrive bientôt sur Google Play ! Laisse ton adresse Gmail pour devenir testeur et recevoir un mail dès qu'il est prêt.",
-			placeholder: "ton.adresse@gmail.com",
-			btn: "Je veux tester",
-			sending: "Envoi…",
-			ok: "C'est noté ! Tu recevras un mail quand le jeu sera prêt.",
-			dup: "Tu es déjà inscrit, merci !",
-			invalid: "Adresse e-mail invalide.",
-			error: "Oups, l'envoi a échoué. Réessaie dans un instant.",
-			legal: "Ton adresse sert uniquement à t'ajouter à la liste des testeurs Google Play et à te prévenir de la sortie. Elle n'est ni partagée ni revendue. Pour la faire supprimer : <a href=\"mailto:bryan.musiquammation@gmail.com\">bryan.musiquammation@gmail.com</a>."
-		},
 		en: {
 			intro: "The game is coming soon to Google Play! Leave your Gmail address to become a tester and get an email as soon as it's ready.",
 			placeholder: "your.address@gmail.com",
@@ -73,9 +62,8 @@
 			legal: "Your address is only used to add you to the Google Play testers list and to tell you when the game is out. It is never shared or sold. To have it removed: <a href=\"mailto:bryan.musiquammation@gmail.com\">bryan.musiquammation@gmail.com</a>."
 		}
 	};
-	const lang = (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
-	const t = T[lang];
-	document.documentElement.lang = lang;
+	const lang = (navigator.language || "en").slice(0, 10);
+	const t = T.en;
 
 	const $ = id => document.getElementById(id);
 	$("intro").textContent = t.intro;
