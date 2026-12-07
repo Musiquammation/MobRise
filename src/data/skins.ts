@@ -34,30 +34,31 @@ function coins(factor: number): number {
 
 /**
  * Sorted by price: the more expensive, the higher the average of the stats
- * (roughly: the cap is a pure coin skin, a bit below the green one).
+ * (roughly: the cap is a pure coin skin, a bit below the green one; the red
+ * one is the exception, the cheap pure speed skin, needed for some jumps).
  * Shield = chance in % for each player to get one (×3 in the rebalance, max 100).
  */
 export const SKINS: Skin[] = [
 	// average 0
 	{ id: "blue", price: 0, color: "#3b82f6", hat: null, stats: { flight: 0, shield: 0, speed: 0, coins: 0 } },
-	// 7.5: speed
-	{ id: "red", price: 300, color: "#ef4444", hat: null, stats: { flight: 0, shield: 0, speed: 30, coins: 0 } },
+	// 25: speed (+60 %, the fastest skin)
+	{ id: "red", price: 300, color: "#ef4444", hat: null, stats: { flight: 0, shield: 0, speed: 100, coins: 0 } },
 	// 14.9: shield
 	{ id: "green", price: 800, color: "#22c55e", hat: null, stats: { flight: 0, shield: 54, speed: 0, coins: coins(1.5) } },
-	// 11.4: coins
-	{ id: "cap", price: 1600, color: "#f59e0b", hat: "hat_cap", stats: { flight: 0, shield: 0, speed: 10, coins: coins(4.2) } },
+	// 10.2: coins
+	{ id: "cap", price: 1600, color: "#f59e0b", hat: "hat_cap", stats: { flight: 0, shield: 0, speed: 5, coins: coins(4.2) } },
 	// 17.8: flight
 	{ id: "party", price: 3000, color: "#a855f7", hat: "hat_party", stats: { flight: 60, shield: 0, speed: 0, coins: coins(2) } },
-	// 25: speed
-	{ id: "ninja", price: 5500, color: "#1f2937", hat: "hat_band", stats: { flight: 20, shield: 0, speed: 80, coins: 0 } },
+	// 15: speed
+	{ id: "ninja", price: 5500, color: "#1f2937", hat: "hat_band", stats: { flight: 20, shield: 0, speed: 40, coins: 0 } },
 	// 30.9: flight
 	{ id: "wizard", price: 9000, color: "#6366f1", hat: "hat_wizard", stats: { flight: 90, shield: 33.75, speed: 0, coins: 0 } },
-	// 35: shield
-	{ id: "viking", price: 14000, color: "#b45309", hat: "hat_viking", stats: { flight: 0, shield: 100, speed: 40, coins: 0 } },
+	// 30: shield
+	{ id: "viking", price: 14000, color: "#b45309", hat: "hat_viking", stats: { flight: 0, shield: 100, speed: 20, coins: 0 } },
 	// 40.2: coins (×10)
 	{ id: "king", price: 22000, color: "#eab308", hat: "hat_crown", stats: { flight: 0, shield: 60.75, speed: 0, coins: coins(10) } },
-	// 60.6: flight + shield (every player has a shield)
-	{ id: "angel", price: 35000, color: "#dbeafe", hat: "hat_halo", stats: { flight: 100, shield: 100, speed: 20, coins: coins(3) } },
+	// 58.1: flight + shield (every player has a shield)
+	{ id: "angel", price: 35000, color: "#dbeafe", hat: "hat_halo", stats: { flight: 100, shield: 100, speed: 10, coins: coins(3) } },
 ];
 
 /** Average of the stats of a skin, in [0, 100]. */
@@ -78,8 +79,8 @@ const GRAVITY = 24;
 const MAX_LIGHTNESS = 0.4;
 /** Chance of a shield, at shield 100 (the stat is the chance in %). */
 const MAX_SHIELD = 1;
-/** Run speed bonus, at speed 100. */
-const MAX_SPEED = 0.3;
+/** Run speed bonus, at speed 100 (the red skin: +60 %). */
+const MAX_SPEED = 0.6;
 
 /** What the stats of a skin do in game. */
 export type SkinAbilities = {

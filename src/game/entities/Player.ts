@@ -28,6 +28,11 @@ export class Player extends Entity {
 	target: THREE.Vector3 | null = null;
 	/** On blinking spikes: cannot move sideways (crowdPhysics). */
 	lockX = false;
+	/** Own walls set by the pistons each step (crowdPhysics). */
+	wallMin = -Infinity;
+	wallMax = Infinity;
+	/** Sideways throw of a piston (units/s), decays (Game). */
+	kickX = 0;
 	/** Facing angle around Y (0 = running direction). */
 	yaw = 0;
 	/** Tumble angle while flying. */

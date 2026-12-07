@@ -1,34 +1,40 @@
 {
-  "name": "brickWall",
+  "name": "sawmill",
   "width": 8,
   "length": 360,
   "speed": 10,
   "start": 25,
-  "holes": [],
+  "holes": [
+    { "x": 0, "z": 262, "width": 3, "depth": 8 }
+  ],
   "gates": [
-    { "z": 12, "x": -2, "width": 4, "type": "add", "value": 10 },
+    { "z": 12, "x": -2, "width": 4, "type": "add", "value": 15 },
     { "z": 12, "x": 2, "width": 4, "type": "mul", "value": 2 },
-    { "z": 50, "x": -2, "width": 4, "type": "add", "value": 5 },
-    { "z": 50, "x": 2, "width": 4, "type": "mul", "value": 2 },
-    { "z": 140, "x": -2, "width": 4, "type": "add", "value": 20 },
-    { "z": 140, "x": 2, "width": 4, "type": "pct", "value": 50 },
-    { "z": 185, "x": -2, "width": 4, "type": "mul", "value": 2 },
-    { "z": 185, "x": 2, "width": 4, "type": "add", "value": 15 },
-    { "z": 290, "x": -2, "width": 4, "type": "add", "value": 30 },
-    { "z": 290, "x": 2, "width": 4, "type": "pct", "value": 30 }
+    { "z": 100, "x": -2, "width": 4, "type": "mul", "value": 2 },
+    { "z": 100, "x": 2, "width": 4, "type": "add", "value": 20 },
+    { "z": 200, "x": -2, "width": 4, "type": "add", "value": 25 },
+    { "z": 200, "x": 2, "width": 4, "type": "pct", "value": 40 },
+    { "z": 300, "x": -2, "width": 4, "type": "add", "value": 10 },
+    { "z": 300, "x": 2, "width": 4, "type": "pct", "value": 10 }
   ],
   "spikes": [],
-  "walls": [
-    { "x": 2, "z": 40, "width": 4, "hp": 10 },
-    { "x": 0, "z": 115, "width": 8, "hp": 15 },
-    { "x": -2, "z": 175, "width": 4, "hp": 30 },
-    { "x": 2, "z": 175, "width": 4, "hp": 12 },
-    { "x": 0, "z": 260, "width": 8, "hp": 25 }
+  "saws": [
+    { "x": 0, "z": 40, "axis": "x", "length": 6, "speed": 6 },
+    { "x": -2.5, "z": 58, "axis": "z", "length": 8, "speed": 5 },
+    { "x": 2.5, "z": 58, "axis": "z", "length": 8, "speed": 5, "offset": 0.5 },
+    { "x": 0, "z": 75, "axis": "x", "length": 6, "speed": 8, "offset": 0.25 },
+    { "x": 0, "z": 83, "axis": "x", "length": 6, "speed": 8, "offset": 0.75 },
+    { "x": -2, "z": 130, "axis": "z", "length": 14, "speed": 6 },
+    { "x": 2, "z": 130, "axis": "z", "length": 14, "speed": 6, "offset": 0.5 },
+    { "x": 0, "z": 152, "axis": "x", "length": 3, "speed": 4 },
+    { "x": -2, "z": 222, "axis": "x", "length": 3.5, "speed": 5 },
+    { "x": 2, "z": 230, "axis": "x", "length": 3.5, "speed": 5, "offset": 0.5 },
+    { "x": -2, "z": 238, "axis": "x", "length": 3.5, "speed": 5, "offset": 0.25 },
+    { "x": 2.5, "z": 266, "axis": "x", "length": 2, "speed": 3 }
   ],
   "enemies": [
-    { "x": 0, "z": 85, "count": 15 },
-    { "x": 0, "z": 225, "count": 30 },
-    { "x": 0, "z": 330, "count": 30 }
+    { "x": 0, "z": 175, "count": 25 },
+    { "x": 0, "z": 330, "count": 35 }
   ],
   "cannon": { "boxes": 6, "distance": 28, "height": 8, "rx": 2.5, "ry": 1.5, "speed": 0.18, "path": "ellipse" }
 }

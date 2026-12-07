@@ -33,13 +33,13 @@ export class Wall extends Hazard {
 	private readonly bricks: THREE.InstancedMesh;
 	private readonly material: THREE.MeshStandardMaterial;
 	private readonly label = new CountLabel("#b45309");
-	private readonly rest: { x: number; y: number }[] = [];
+	private readonly rest: { x: number; y: number; w: number }[] = [];
 	private debris: Debris[] | null = null;
 	private breakTime = 0;
 	/** Shake after a hit (s). */
 	private shake = 0;
 
-	constructor(x: number, z: number, private readonly width: number, hp: number) {
+	constructor(x: number, z: number, width: number, hp: number) {
 		super();
 		this.hp = hp;
 		// z = front of the wall (distance).
@@ -47,14 +47,15 @@ export class Wall extends Hazard {
 		this.hitboxHalf.set(width / 2, HEIGHT / 2, DEPTH / 2);
 		this.hitboxOffset.set(0, HEIGHT / 2, 0);
 
-		// Staggered rows of bricks.
+		// Staggered rows of bricks, cut at both edges (any width, the row is always full).
 		const rows = Math.round(HEIGHT / BRICK_H);
+		const half = width / 2;
 		for (let r = 0; r < rows; r++) {
 			const shift = r % 2 ? BRICK_W / 2 : 0;
-			for (let bx = -width / 2 + BRICK_W / 2 - shift; bx < width / 2; bx += BRICK_W) {
-				// Clipped at the edges: half bricks are drawn narrower (kept as whole positions).
-				const cx = Math.max(-width / 2 + BRICK_W * 0.25, Math.min(width / 2 - BRICK_W * 0.25, bx));
-				this.rest.push({ x: cx, y: (r + 0.5) * BRICK_H });
+			for (let left = -half - shift; left < half - 1e-6; left += BRICK_W) {
+				const a = Math.max(-half, left), b = Math.min(half, left + BRICK_W);
+				if (b - a < 0.02) continue;
+				this.rest.push({ x: (a + b) / 2, y: (r + 0.5) * BRICK_H, w: (b - a) / BRICK_W });
 			}
 		}
 		this.material = new THREE.MeshStandardMaterial({ color: "#c2410c", roughness: 0.85 });
@@ -126,8 +127,7 @@ export class Wall extends Hazard {
 			pos.set(d ? d.x : b.x + jitter, d ? d.y : b.y, d ? d.z : 0);
 			quat.setFromEuler(euler.set(d?.rx ?? 0, d?.ry ?? 0, 0));
 			scale.setScalar(k);
-			const narrow = Math.abs(b.x) > this.width / 2 - BRICK_W * 0.5 ? 0.5 : 1;
-			matrix.compose(pos, quat, scale.set(k * narrow, k, k));
+			matrix.compose(pos, quat, scale.set(k * b.w, k, k));
 			this.bricks.setMatrixAt(i, matrix);
 		});
 		this.bricks.instanceMatrix.needsUpdate = true;

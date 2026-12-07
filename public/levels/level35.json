@@ -4,7 +4,9 @@
   "length": 520,
   "speed": 10,
   "start": 40,
-  "holes": [],
+  "holes": [
+    { "x": -1.25, "z": 403, "width": 5.5, "depth": 16 }
+  ],
   "gates": [
     { "z": 12, "x": -2, "width": 4, "type": "add", "value": 20 },
     { "z": 12, "x": 2, "width": 4, "type": "mul", "value": 2 },
@@ -40,8 +42,13 @@
   ],
   "logs": [
     { "x": -1.8, "z": 140, "angles": [0, 120, 240], "speed": 60, "length": 2.6 },
-    { "x": -2, "z": 275, "angles": [0], "speed": 110, "length": 2.2 },
-    { "x": 1.6, "z": 405, "angles": [0, 90, 180, 270], "speed": 45, "length": 2.6 }
+    { "x": -2, "z": 275, "angles": [0], "speed": 110, "length": 2.2 }
+  ],
+  "pistons": [
+    { "z": 395, "depth": 30, "side": -1, "reach": 5.5 }
+  ],
+  "saws": [
+    { "x": 0, "z": 357, "axis": "x", "length": 6, "speed": 7 }
   ],
   "walls": [
     { "x": -2, "z": 178, "width": 4, "hp": 25 },
@@ -50,10 +57,10 @@
   ],
   "enemies": [
     { "x": 0, "z": 220, "count": 35 },
-    { "x": 0, "z": 440, "count": 40 }
+    { "x": 0, "z": 440, "count": 45 }
   ],
   "bosses": [
-    { "x": 0, "z": 495, "hp": 150 }
+    { "x": 0, "z": 495, "hp": 130 }
   ],
   "cannon": { "boxes": 6, "distance": 28, "height": 8, "rx": 3, "ry": 1.5, "speed": 0.2, "path": "figure8" }
 }

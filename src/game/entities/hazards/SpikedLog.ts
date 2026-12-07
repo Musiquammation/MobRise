@@ -4,12 +4,12 @@ import type { Game } from "../../Game";
 import type { Player } from "../Player";
 
 /** Radius of the central log (standing). */
-const HUB_RADIUS = 0.45;
+const HUB_RADIUS = 0.6;
 const HUB_HEIGHT = 1.1;
 /** Radius of the spiked logs sticking out of it (lying, at ARM_Y). */
-const ARM_RADIUS = 0.2;
+const ARM_RADIUS = 0.32;
 const ARM_Y = 0.45;
-const SPIKE_LENGTH = 0.22;
+const SPIKE_LENGTH = 0.3;
 /** Players closer than this to the axis of an arm are hit (arm + spikes + body). */
 const ARM_REACH = ARM_RADIUS + SPIKE_LENGTH * 0.6 + 0.18;
 const HUB_REACH = HUB_RADIUS + 0.2;
@@ -49,7 +49,7 @@ export class SpikedLog extends Hazard {
 		this.cz = -z;
 		this.position.set(x, 0, -z);
 		this.arms = angles.map(a => a * DEG);
-		this.hitboxHalf.set(length + 0.3, 0.6, length + 0.3);
+		this.hitboxHalf.set(length + ARM_REACH, 0.6, length + ARM_REACH);
 		this.hitboxOffset.set(0, 0.6, 0);
 
 		const bark = new THREE.MeshStandardMaterial({ color: "#8b5a2b", roughness: 0.9 });
@@ -74,7 +74,7 @@ export class SpikedLog extends Hazard {
 		const armLen = Math.max(0.3, length - HUB_RADIUS * 0.6);
 		const armGeo = new THREE.CylinderGeometry(ARM_RADIUS, ARM_RADIUS, armLen, 10).rotateZ(Math.PI / 2).translate(HUB_RADIUS * 0.6 + armLen / 2, 0, 0);
 		const endGeo = new THREE.CircleGeometry(ARM_RADIUS * 0.95, 10).rotateY(Math.PI / 2).translate(length + 0.002, 0, 0);
-		const spikeGeo = new THREE.ConeGeometry(0.07, SPIKE_LENGTH, 5).translate(0, SPIKE_LENGTH / 2, 0);
+		const spikeGeo = new THREE.ConeGeometry(0.09, SPIKE_LENGTH, 5).translate(0, SPIKE_LENGTH / 2, 0);
 		this.disposables.push(armGeo, endGeo, spikeGeo);
 		const rings = Math.max(1, Math.round(armLen / 0.45));
 		const around = 5;

@@ -35,6 +35,8 @@ export class Spikes extends Hazard {
 	private warnStep = -1;
 	/** Down for good (its button was pressed). */
 	retracted = false;
+	/** Hidden in the floor until its trap button is pressed. */
+	private asleep = false;
 	private readonly border: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial> | null = null;
 
 	constructor(
@@ -97,6 +99,17 @@ export class Spikes extends Hazard {
 		this.retracted = true;
 	}
 
+	/** Linked to a trap button: hidden until it is pressed. */
+	hide() {
+		this.asleep = true;
+		this.raise = 0;
+	}
+
+	/** Its trap button was pressed: the spikes come out. */
+	wake() {
+		this.asleep = false;
+	}
+
 	/** Spikes going up and down (the players on them cannot move sideways). */
 	isBlinking(): boolean {
 		return this.period > 0 && !this.retracted;
@@ -118,7 +131,7 @@ export class Spikes extends Hazard {
 	}
 
 	private target(time: number): number {
-		if (this.retracted) return 0;
+		if (this.retracted || this.asleep) return 0;
 		if (this.period <= 0) return 1;
 		return this.phase(time) < this.up ? 1 : 0;
 	}

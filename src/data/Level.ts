@@ -40,9 +40,10 @@ export type LevelData = {
 	/**
 	 * Round buttons on the floor (x, z = center). The first player stepping on
 	 * one presses it: the spike fields of its `groups` go down for good. The
-	 * button and its fields share a color.
+	 * button and its fields share a color. A `trap` button (red) does the
+	 * opposite: its fields stay hidden in the floor until it is pressed.
 	 */
-	buttons?: { x: number; z: number; groups: string[]; radius?: number }[];
+	buttons?: { x: number; z: number; groups: string[]; radius?: number; trap?: boolean }[];
 	/**
 	 * Spiked logs: a central log at (x, z) turning on itself, with one spiked
 	 * log sticking out per angle (degrees, 0 = toward +x, counterclockwise seen
@@ -89,6 +90,15 @@ export type LevelData = {
 	 * steers against it. 2 = gentle, 4 = strong.
 	 */
 	winds?: { z: number; depth: number; strength: number }[];
+	/**
+	 * Pistons on a side of the track (-1 = left, 1 = right) over [z, z + depth]:
+	 * a plate punches `reach` units toward the other side every `period` s
+	 * (default 1.6; out during about the first half of the cycle; `offset` in
+	 * [0, 1) shifts it), squeezing the crowd into a line (to cross narrow
+	 * bridges) and throwing the players it hits sideways. Never kills by
+	 * itself, but the throw can send players into a hole.
+	 */
+	pistons?: { z: number; depth: number; side: -1 | 1; reach: number; period?: number; offset?: number }[];
 	/** Groups of gray players waiting at (x, z): each one touched joins the crowd. */
 	recruits?: { x: number; z: number; count: number }[];
 	/** Cannon bonus phase. */

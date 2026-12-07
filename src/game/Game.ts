@@ -14,13 +14,14 @@ import { Spikes } from "./entities/hazards/Spikes";
 import { Saw } from "./entities/hazards/Saw";
 import { SpikedLog } from "./entities/hazards/SpikedLog";
 import { Wall } from "./entities/hazards/Wall";
-import { Button, BUTTON_COLORS } from "./entities/Button";
+import { Button, BUTTON_COLORS, TRAP_COLOR } from "./entities/Button";
 import { JumpPad } from "./entities/JumpPad";
 import { Archer } from "./entities/props/Archer";
 import { Enemy } from "./entities/enemies/Enemy";
 import { Boss } from "./entities/enemies/Boss";
 import { SpeedPad } from "./entities/SpeedPad";
 import { Fan } from "./entities/props/Fan";
+import { Piston } from "./entities/props/Piston";
 import { Recruit } from "./entities/Recruit";
 import { CountLabel } from "./CountLabel";
 import type { Gate } from "./entities/Gate";
@@ -77,6 +78,8 @@ const BOOST_DECEL = 10;
 /** Distance between the centers of a player and a recruit that makes it join. */
 const RECRUIT_CONTACT = 0.5;
 const RECRUIT_COLOR = "#a3a3a3";
+/** How fast the sideways throw of a piston fades (1/s). */
+const KICK_DECAY = 4;
 
 type EnemyZone = {
 	/** World z of the zone. */
@@ -294,20 +297,26 @@ export class Game extends GameLayer {
 
 		// Buttons and the spike fields they lower share a color (the first button listing the group).
 		const buttons = level.buttons ?? [];
+		const buttonColor = (b: typeof buttons[number], i: number) => b.trap ? TRAP_COLOR : BUTTON_COLORS[i % BUTTON_COLORS.length];
 		const groupColor = new Map<string, string>();
+		const trapGroups = new Set<string>();
 		buttons.forEach((b, i) => {
-			for (const g of b.groups) if (!groupColor.has(g)) groupColor.set(g, BUTTON_COLORS[i % BUTTON_COLORS.length]);
+			for (const g of b.groups) {
+				if (!groupColor.has(g)) groupColor.set(g, buttonColor(b, i));
+				if (b.trap) trapGroups.add(g);
+			}
 		});
 		const groups = new Map<string, Spikes[]>();
 		for (const s of level.spikeFields ?? []) {
 			const field = new Spikes(s.x, s.z, s.width, s.depth, s.period, s.offset, s.up, s.group && groupColor.get(s.group));
 			if (s.group) groups.set(s.group, [...groups.get(s.group) ?? [], field]);
+			if (s.group && trapGroups.has(s.group)) field.hide();
 			this.entities.add("hazard", field);
 		}
 		buttons.forEach((b, i) => {
 			const targets = b.groups.flatMap(g => groups.get(g) ?? []);
 			if (targets.length === 0) console.warn(`${level.name}: button z=${b.z} lowers no spike field`);
-			this.entities.add("button", new Button(b.x, b.z, b.radius ?? 0.8, BUTTON_COLORS[i % BUTTON_COLORS.length], targets));
+			this.entities.add("button", new Button(b.x, b.z, b.radius ?? 0.8, buttonColor(b, i), targets, b.trap));
 		});
 
 		for (const l of level.logs ?? [])
@@ -335,6 +344,9 @@ export class Game extends GameLayer {
 			this.entities.add("boost", new SpeedPad(b.x, b.z, b.width, b.depth ?? 2, b.factor ?? 1.8, b.duration ?? 1.2));
 
 		for (const w of level.winds ?? []) this.entities.add("prop", new Fan(w.z, w.depth, w.strength, level.width));
+
+		for (const p of level.pistons ?? [])
+			this.entities.add("prop", new Piston(p.z, p.depth, p.side, p.reach, level.width, p.period, p.offset ?? 0));
 
 		for (const g of level.recruits ?? []) this.spawnRecruitZone(g.x, -g.z, g.count);
 
@@ -841,8 +853,19 @@ export class Game extends GameLayer {
 		if (this.crowd.length > 0) {
 			// Players on blinking spikes cannot move sideways.
 			const blinking = this.entities.get("hazard").filter((h): h is Spikes => h instanceof Spikes && h.isBlinking());
-			for (const p of this.crowd)
+			for (const p of this.crowd) {
 				p.lockX = blinking.some(s => s.covers(p.position.x, p.position.z));
+				p.wallMin = -Infinity;
+				p.wallMax = Infinity;
+			}
+			// Pistons narrow the room of the players beside them, and throw the ones they punch.
+			for (const e of this.entities.get("prop")) if (e instanceof Piston) e.constrain(this.crowd, this.time, dt);
+			const decay = Math.exp(-KICK_DECAY * dt);
+			for (const p of this.crowd) {
+				if (p.kickX === 0 || p.lockX) continue;
+				p.position.x += p.kickX * dt;
+				p.kickX = Math.abs(p.kickX) < 0.5 ? 0 : p.kickX * decay;
+			}
 
 			// Slide sideways, but only until the crowd touches a wall (then the
 			// attraction squeezes it, pushing harder would only make it shake).

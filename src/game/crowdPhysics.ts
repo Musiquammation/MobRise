@@ -20,6 +20,9 @@ export type CrowdBody = {
 	target?: Vec2Like | null;
 	/** Cannot move sideways (x stays the same during the step). */
 	lockX?: boolean;
+	/** Own walls, on top of the shared ones (pistons). */
+	wallMin?: number;
+	wallMax?: number;
 };
 
 /** Attraction toward the center: acceleration as a function of the distance. */
@@ -159,8 +162,13 @@ export function stepCrowd(bodies: readonly CrowdBody[], cx: number, cz: number, 
 		for (const b of bodies) {
 			const p = b.position;
 			if (b.lockX) p.x = b.prev.x;
-			else if (p.x < o.minX) p.x = o.minX;
-			else if (p.x > o.maxX) p.x = o.maxX;
+			else {
+				const lo = b.wallMin !== undefined ? Math.max(o.minX, b.wallMin) : o.minX;
+				const hi = b.wallMax !== undefined ? Math.min(o.maxX, b.wallMax) : o.maxX;
+				if (lo > hi) p.x = (lo + hi) / 2;
+				else if (p.x < lo) p.x = lo;
+				else if (p.x > hi) p.x = hi;
+			}
 			if (o.minZ !== undefined && p.z < o.minZ) p.z = o.minZ;
 		}
 	}

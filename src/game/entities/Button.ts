@@ -13,10 +13,13 @@ const PRESSED_HEIGHT = 0.04;
  * of the fields). Never red: red means danger.
  */
 export const BUTTON_COLORS = ["#facc15", "#22d3ee", "#e879f9", "#a3e635", "#fb923c", "#818cf8"];
+/** Color of the trap buttons (and of the fields they raise): do not step on it. */
+export const TRAP_COLOR = "#ef4444";
 
 /**
  * Big round button on the floor. The first player of the crowd stepping on it
- * presses it: its spike fields go down for good.
+ * presses it: its spike fields go down for good. A trap button (red) does the
+ * opposite: its hidden spike fields come out.
  */
 export class Button extends Entity {
 	pressed = false;
@@ -35,6 +38,7 @@ export class Button extends Entity {
 		radius: number,
 		readonly color: string,
 		private readonly targets: readonly Spikes[],
+		private readonly trap = false,
 	) {
 		super();
 		// z = center of the button (distance).
@@ -69,9 +73,14 @@ export class Button extends Entity {
 		if (this.pressed) return;
 		this.pressed = true;
 		this.since = 0;
-		for (const s of this.targets) s.retract();
 		audio.play("click", { rate: 0.8 });
-		audio.play("gateUp", { rate: 0.9, volume: 0.6 });
+		if (this.trap) {
+			for (const s of this.targets) s.wake();
+			audio.play("gateDown");
+		} else {
+			for (const s of this.targets) s.retract();
+			audio.play("gateUp", { rate: 0.9, volume: 0.6 });
+		}
 	}
 
 	frame(game: Game, dt: number) {

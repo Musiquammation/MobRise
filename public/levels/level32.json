@@ -1,45 +1,47 @@
 {
-  "name": "demolition",
+  "name": "press",
   "width": 8,
-  "length": 440,
+  "length": 370,
   "speed": 10,
   "start": 30,
-  "holes": [],
+  "holes": [
+    { "x": -1.25, "z": 63, "width": 5.5, "depth": 10 },
+    { "x": 1.25, "z": 153, "width": 5.5, "depth": 16 }
+  ],
   "gates": [
-    { "z": 12, "x": -2, "width": 4, "type": "add", "value": 20 },
+    { "z": 12, "x": -2, "width": 4, "type": "add", "value": 15 },
     { "z": 12, "x": 2, "width": 4, "type": "mul", "value": 2 },
-    { "z": 80, "x": -2, "width": 4, "type": "mul", "value": 3 },
-    { "z": 80, "x": 2, "width": 4, "type": "add", "value": 15 },
-    { "z": 215, "x": -2, "width": 4, "type": "mul", "value": 2 },
-    { "z": 215, "x": 2, "width": 4, "type": "add", "value": 30 },
-    { "z": 375, "x": -2, "width": 4, "type": "add", "value": 25 },
-    { "z": 375, "x": 2, "width": 4, "type": "pct", "value": 30 }
+    { "z": 120, "x": -2, "width": 4, "type": "mul", "value": 2 },
+    { "z": 120, "x": 2, "width": 4, "type": "add", "value": 25 },
+    { "z": 225, "x": -2, "width": 4, "type": "add", "value": 40 },
+    { "z": 225, "x": 2, "width": 4, "type": "pct", "value": 40 },
+    { "z": 325, "x": -2, "width": 4, "type": "add", "value": 36 },
+    { "z": 325, "x": 2, "width": 4, "type": "pct", "value": 30 }
   ],
   "spikes": [],
   "spikeFields": [
-    { "x": 0, "z": 292, "width": 8, "depth": 1.5, "group": "g1" },
-    { "x": -2.0, "z": 305, "width": 4, "depth": 1.5 }
+    { "x": 3, "z": 252, "width": 2, "depth": 12 },
+    { "x": -3, "z": 270, "width": 2, "depth": 12 }
   ],
-  "buttons": [
-    { "x": 3.0, "z": 280, "groups": ["g1"] }
+  "pistons": [
+    { "z": 55, "depth": 24, "side": -1, "reach": 5.5 },
+    { "z": 145, "depth": 30, "side": 1, "reach": 5.5 },
+    { "z": 250, "depth": 14, "side": -1, "reach": 4, "period": 2 },
+    { "z": 268, "depth": 14, "side": 1, "reach": 4, "period": 2, "offset": 0.5 }
   ],
   "logs": [
-    { "x": 0, "z": 150, "angles": [0], "speed": 80, "length": 3.2 }
+    { "x": 0, "z": 95, "angles": [0, 180], "speed": 60, "length": 2.5 }
   ],
   "walls": [
-    { "x": 0, "z": 40, "width": 8, "hp": 10 },
-    { "x": -2, "z": 70, "width": 4, "hp": 25 },
-    { "x": -2.6666666666666665, "z": 185, "width": 2.6666666666666665, "hp": 6 },
-    { "x": 0, "z": 185, "width": 2.6666666666666665, "hp": 40 },
-    { "x": 2.6666666666666665, "z": 185, "width": 2.6666666666666665, "hp": 6 },
-    { "x": 0, "z": 250, "width": 8, "hp": 40 }
+    { "x": 0, "z": 35, "width": 8, "hp": 10 },
+    { "x": -2.75, "z": 162, "width": 2.5, "hp": 10 }
   ],
   "enemies": [
-    { "x": 0, "z": 115, "count": 30 },
-    { "x": 0, "z": 340, "count": 40 }
+    { "x": 0, "z": 200, "count": 30 },
+    { "x": 0, "z": 305, "count": 25 }
   ],
   "bosses": [
-    { "x": 0, "z": 410, "hp": 120 }
+    { "x": 0, "z": 345, "hp": 30 }
   ],
   "cannon": { "boxes": 6, "distance": 28, "height": 8, "rx": 2, "ry": 1.2, "speed": 0.2, "path": "pendulum", "spacing": 2.6 }
 }
