@@ -59,11 +59,35 @@
 			dup: "You're already signed up, thanks!",
 			invalid: "Invalid email address.",
 			error: "Oops, sending failed. Please try again in a moment.",
-			legal: "Your address is only used to add you to the Google Play testers list and to tell you when the game is out. It is never shared or sold. To have it removed: <a href=\"mailto:bryan.musiquammation@gmail.com\">bryan.musiquammation@gmail.com</a>."
+			legal: "Your address is only used to add you to the Google Play testers list and to tell you when the game is out. It is never shared or sold. Your visit (date, language, IP address and an anonymous browser id) is also recorded to measure sign-ups. To have it removed: <a href=\"mailto:bryan.musiquammation@gmail.com\">bryan.musiquammation@gmail.com</a>."
 		}
 	};
 	const lang = (navigator.language || "en").slice(0, 10);
 	const t = T.en;
+
+	// Anonymous visitor id kept in this browser: one sheet row per visitor, filled in with the email on signup.
+	let vid;
+	try {
+		vid = localStorage.getItem("mobrise_vid");
+		if (!vid) {
+			vid = crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+			localStorage.setItem("mobrise_vid", vid);
+		}
+	} catch (e) {
+		vid = Date.now().toString(36) + Math.random().toString(36).slice(2);
+	}
+
+	// Public IP (best effort, 3 s max): helps spot the same person across browsers.
+	const ipPromise = Promise.race([
+		fetch("https://api.ipify.org?format=json").then(r => r.json()).then(d => d.ip || ""),
+		new Promise(res => setTimeout(() => res(""), 3000))
+	]).catch(() => "");
+
+	// Log the visit as soon as the page opens (empty email).
+	ipPromise.then(ip => {
+		const body = new URLSearchParams({ action: "visit", vid, ip, lang });
+		fetch(ENDPOINT, { method: "POST", body }).catch(() => {});
+	});
 
 	const $ = id => document.getElementById(id);
 	$("intro").textContent = t.intro;
@@ -85,7 +109,8 @@
 		$("btn").textContent = t.sending;
 		show("", "");
 		try {
-			const body = new URLSearchParams({ email, lang, website: $("form").website.value });
+			const ip = await ipPromise;
+			const body = new URLSearchParams({ action: "signup", email, lang, vid, ip, website: $("form").website.value });
 			const res = await fetch(ENDPOINT, { method: "POST", body });
 			const data = await res.json();
 			if (data.ok) {
