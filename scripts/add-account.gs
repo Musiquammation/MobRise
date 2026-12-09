@@ -1,5 +1,5 @@
 /**
- * Google Apps Script web app behind add-account.html (sheet "MobRise - Testeurs").
+ * Google Apps Script web app behind add-account.html (sheet "MobRise - Testers").
  * To install: Extensions > Apps Script in the sheet, replace the code with this file,
  * then Deploy > Manage deployments > edit (pencil) > Version: "New version" > Deploy
  * (keeps the same /exec URL used by add-account.html).
@@ -11,7 +11,7 @@
  * Rows with an empty email = people who opened the page without signing up.
  */
 
-const HEADERS = ["Date", "Email", "Langue", "Visiteur", "IP", "Inscription"];
+const HEADERS = ["Date", "Email", "Language", "Visitor", "IP", "Signup"];
 
 function doPost(e) {
 	const p = (e && e.parameter) || {};
@@ -38,14 +38,14 @@ function doPost(e) {
 		const newRow = () => {
 			const row = sheet.getLastRow() + 1;
 			sheet.getRange(row, col.Date).setValue(now);
-			sheet.getRange(row, col.Langue).setValue(lang);
-			if (vid) sheet.getRange(row, col.Visiteur).setValue(vid);
+			sheet.getRange(row, col.Language).setValue(lang);
+			if (vid) sheet.getRange(row, col.Visitor).setValue(vid);
 			if (ip) sheet.getRange(row, col.IP).setValue(ip);
 			return row;
 		};
 
 		if (p.action === "visit") {
-			if (findRow(col.Visiteur, vid) === -1) newRow();
+			if (findRow(col.Visitor, vid) === -1) newRow();
 			return json({ ok: true });
 		}
 
@@ -54,11 +54,11 @@ function doPost(e) {
 		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return json({ ok: false, error: "invalid" });
 		if (findRow(col.Email, email) !== -1) return json({ ok: true, duplicate: true });
 
-		let row = findRow(col.Visiteur, vid);
+		let row = findRow(col.Visitor, vid);
 		if (row !== -1 && String(data[row - 1][col.Email - 1]).trim() !== "") row = -1; // this browser already signed up another email
 		if (row === -1) row = newRow();
 		sheet.getRange(row, col.Email).setValue(email);
-		sheet.getRange(row, col.Inscription).setValue(now);
+		sheet.getRange(row, col.Signup).setValue(now);
 		if (ip) sheet.getRange(row, col.IP).setValue(ip);
 		return json({ ok: true });
 	} catch (err) {
